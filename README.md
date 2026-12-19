@@ -69,4 +69,5 @@ Future Improvements:
 - Improve classroom monitoring and automation.
 
 Author: Dharshini
-     Developed as an ESP32-based Smart Classroom Monitoring and Automation project
+     
+Developed as an ESP32-based Smart Classroom Monitoring and Automation project
