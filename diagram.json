@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "author": "Dharshini PS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 33.64, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -105.3,
+      "left": -187.8,
+      "attrs": { "temperature": "-10" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": 176.8,
+      "left": -160.98,
+      "attrs": {}
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -76.6, "left": 220.8, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -128.4,
+      "left": 416.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 41.6,
+      "left": 240.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -72.85,
+      "left": 470.4,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -242, "left": 76.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v19.2", "h86.4", "v-76.8" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v124.8", "h124.8" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v48", "h0.1", "v0", "h96", "v-96", "h182.4", "v163.2" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h19.2", "v-67.2", "h-403.2" ] ],
+    [ "ldr1:GND", "esp:GND.2", "black", [ "h28.8", "v-48.4" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h19.2", "v133.7", "h-422.4", "v-115.2", "h0", "v-38.4" ] ],
+    [
+      "relay1:VCC",
+      "esp:5V",
+      "red",
+      [ "h-19.2", "v230.4", "h-28.8", "v67.2", "h-172.8", "v-38.4", "h-9.6" ]
+    ],
+    [ "relay1:GND", "esp:GND.2", "black", [ "h-28.8", "v-0.4" ] ],
+    [ "relay1:IN", "esp:26", "green", [ "h-57.6", "v-29", "h-172.8", "v172.8" ] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "v9.6", "h124.8" ] ],
+    [ "pir1:GND", "esp:GND.1", "black", [ "v0", "h86.14", "v-105.6", "h0", "v-9.6" ] ],
+    [ "pir1:OUT", "esp:27", "green", [ "v28.8", "h67.06", "v-172.8" ] ],
+    [ "led1:A", "relay1:NO", "green", [ "v48", "h-9.6" ] ],
+    [ "led1:C", "r1:1", "green", [ "v19.2", "h38.8" ] ],
+    [ "r1:2", "esp:GND.2", "green", [ "v192", "h-366", "v-105.6", "h9.6" ] ],
+    [ "relay1:COM", "esp:5V", "green", [ "h154.8", "v305.8", "h-499.2", "v-67.2" ] ],
+    [ "esp:GND.1", "servo1:GND", "black", [ "h-67.05", "v-345.6" ] ],
+    [ "esp:25", "servo1:PWM", "green", [ "v0", "h-38.25", "v-278.4", "h9.6" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-134.4", "v374.5", "h76.8", "v9.6" ] ]
+  ],
+  "dependencies": {}
+}
